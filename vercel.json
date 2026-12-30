@@ -1,0 +1,12 @@
+{
+  "regions": ["hnd1"],
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/d/:id", "destination": "/api/d?id=:id" }
+  ],
+  "headers": [
+    { "source": "/fonts/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/stats", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ]
+}

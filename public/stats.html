@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>학습지 다운로드 수</title>
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<style>
+body{background:#fff}body,h1,h2,button,input{font-family:K,B,sans-serif}
+main{display:block;max-width:760px;padding:36px 20px 60px}
+h1{font-size:32px;font-weight:700;margin-bottom:10px}p{word-break:keep-all}h2{font-size:20px;font-weight:700;margin:40px 0 8px}
+.m{color:#4b5b5e}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:12px 6px;text-align:right;border-bottom:1px solid var(--mid)}
+th:first-child,td:first-child{text-align:left}th{font-weight:400;font-size:14px;color:#4b5b5e;vertical-align:bottom}
+td b{font-size:20px}
+form{display:flex;gap:8px;margin-top:20px}input{flex:1;height:48px;font-size:16px;padding:0 14px;border:2px solid var(--teal);border-radius:12px}
+button{height:48px;padding:0 24px;border:0;border-radius:12px;background:var(--teal);color:#fff;font-size:16px;font-weight:700}
+@media(max-width:760px){th,td{padding:12px 3px;font-size:14px}th{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>학습지 다운로드 수</h1>
+  <p class="m" id="msg" role="status">불러오는 중</p>
+  <form id="f" hidden><input id="k" type="password" aria-label="열쇠" placeholder="열쇠"><button>열기</button></form>
+  <div id="out"></div>
+</main>
+<script>
+{
+const $ = i => document.getElementById(i);
+const SRC = {youtube: '유튜브', instagram: '인스타', x: 'X', direct: '주소로 바로', other: '그 밖'};
+const el = (t, x, p) => { const e = document.createElement(t); if (x != null) e.textContent = x; p?.append(e); return e; };
+const table = (title, head, rows) => {
+  el('h2', title, $('out'));
+  const t = el('table', null, $('out')), h = el('tr', null, el('thead', null, t)), b = el('tbody', null, t);
+  head.forEach(x => el('th', x, h).scope = 'col');
+  rows.forEach(r => { const tr = el('tr', null, b); r.forEach((x, i) => i === 1 ? el('b', x, el('td', null, tr)) : el('td', x, tr)); });
+};
+async function load(key) {
+  $('out').textContent = ''; $('f').hidden = true; $('msg').textContent = '불러오는 중';
+  let r;
+  try { r = await fetch('/api/stats', {headers: {Authorization: 'Bearer ' + key}}); } catch {}
+  if (r?.status === 401) { $('f').hidden = false; $('msg').textContent = key ? '열쇠가 맞지 않아요.' : '열쇠를 넣어 주세요.'; return; }
+  if (!r?.ok) { $('msg').textContent = '숫자를 불러오지 못했어요. 새로고침해 주세요.'; return; }
+  try { localStorage.k = key; localStorage.nc = 1; } catch {}
+  const d = await r.json(), z = {today: 0, week: 0, all: 0, people: 0}, ids = Object.keys(d.names);
+  $('msg').textContent = `${d.today} 기준. 이 화면을 연 브라우저의 방문과 클릭은 세지 않아요.`;
+  const row = (n, x = z) => [n, x.all, x.people, x.week, x.today];
+  table('편별 클릭', ['', '전체', '사람', '7일', '오늘'], ids.map(i => row(d.names[i], d.items[i])));
+  table('페이지 방문', ['', '전체', '사람', '7일', '오늘'], [row('방문', d.items.visit)]);
+  const s = Object.entries(d.src).sort((a, b) => b[1].click - a[1].click);
+  if (s.length) table('들어온 곳', ['', '클릭', '방문'], s.map(([k, v]) => [SRC[k] || k, v.click, v.visit]));
+  const ds = Object.keys(d.days).sort().reverse().slice(0, 30);
+  if (ds.length) table('날짜별 클릭', ['', '합계', ...ids.map(i => d.names[i])], ds.map(k => {
+    const c = ids.map(i => d.days[k][i] || 0); return [k.slice(5).replace('-', '/'), c.reduce((a, b) => a + b, 0), ...c]; }));
+}
+$('f').addEventListener('submit', e => { e.preventDefault(); load($('k').value.trim()); });
+let k = location.hash.slice(1);
+if (k) history.replaceState(null, '', '/stats'); else try { k = localStorage.k || ''; } catch {}
+load(k);
+}
+</script>
+</body>
+</html>

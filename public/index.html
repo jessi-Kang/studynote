@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>韓国語の無料プリント｜ジェシの韓国語ノート</title>
+<meta name="description" content="食堂、ドラマ、カフェで使う韓国語を書いて練習できるA4プリントです。無料で、何度でも印刷できます。">
+<meta property="og:title" content="韓国語の無料プリント">
+<meta property="og:description" content="食堂、ドラマ、カフェで使う韓国語を書いて練習できるA4プリントです。">
+<meta property="og:image" content="https://jessi-studynote.vercel.app/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="hero">
+    <div class="ttl">
+      <h1><span>韓国語の</span><span>無料プリント</span></h1>
+      <p>動画で出てきた韓国語を、書いて練習できます。<br>A4サイズで、何度でも印刷できます。</p>
+    </div>
+    <img src="/img/hero.webp" width="1470" height="790" alt="机で韓国語を勉強する2人">
+  </div>
+</header>
+<main id="list"></main>
+<footer>
+  <p>「PDFを開く」を押すとGoogleドライブが開きます。ログインしなくても、保存と印刷ができます。</p>
+  <p class="sns"><a href="https://www.instagram.com/jessi_studynote/">Instagram</a><a href="https://www.youtube.com/@jessi_studynote">YouTube</a></p>
+  <p class="s">© 2026 ジェシの韓国語ノート　無断複製・改変・販売禁止</p>
+  <p class="s">どのプリントが使われているかを知るために、このページを開いた回数とボタンを押した回数を数えています。名前やIPアドレスは保存しません。</p>
+</footer>
+<script>
+{
+const L = [
+  ['shokudo', '食堂で使う韓国語', '식당에서 쓰는 한국어', 8, '店員さんを呼ぶところから、お会計まで。', 'https://www.youtube.com/shorts/b0Qpl6c4tUQ'],
+  ['drama', 'ドラマで聞く韓国語', '드라마에서 듣는 한국어', 8, '「<b lang="ko">밥 먹었어?</b>」など、4つのセリフ。', 'https://www.youtube.com/watch?v=mz8C4tG20tk'],
+  ['cafe', 'カフェで使う韓国語', '카페에서 쓰는 한국어', 7, '注文から、店員さんへの答え方まで。', 'https://www.youtube.com/shorts/ilo8auMvzic'],
+  ['note', '韓国語ノート', '한국어 공부 노트', 9, '1日1文ずつ書ける、計画と文字の練習ノート。', ''],
+];
+// 방문 번호는 탭을 닫으면 지워진다. 통계 화면을 연 브라우저는 세지 않는다.
+let sid = '', src = 'direct', first = true;
+try {
+  const q = new URLSearchParams(location.search).get('f'), r = document.referrer;
+  src = sessionStorage.f || (/^[a-z0-9-]{1,20}$/.test(q || '') ? q
+    : /youtube|youtu\.be/.test(r) ? 'youtube' : /instagram/.test(r) ? 'instagram'
+    : /\/\/t\.co|twitter|\/\/x\.com/.test(r) ? 'x' : r && !r.startsWith(location.origin) ? 'other' : 'direct');
+  first = !sessionStorage.s;
+  sid = sessionStorage.s ||= Array.from(crypto.getRandomValues(new Uint8Array(10)), b => (b % 36).toString(36)).join('');
+  sessionStorage.f = src;
+  if (localStorage.nc) { sid = 'me'; first = false; }
+} catch {}
+document.getElementById('list').innerHTML = L.map(([id, ja, ko, n, d, v]) => `
+<article id="${id}">
+  <div class="pages" tabindex="0" role="group" aria-label="${ja}の中身">${Array.from({length: n}, (_, i) =>
+    `<img src="/img/${id}-${i + 1}.webp" width="560" height="792" ${i > 1 ? 'loading="lazy" ' : ''}alt="${ja} ${i ? i + 'ページ目' : '表紙'}">`).join('')}</div>
+  <div class="txt">
+    <h2>${ja}</h2>
+    <p class="ko" lang="ko">${ko}<span lang="ja">全${n}枚</span></p>
+    <p class="d">${d}</p>
+    <p class="btn"><a class="go" rel="nofollow" href="/d/${id}?s=${sid}&f=${src}">PDFを開く</a>${v ? `<a href="${v}">動画を見る</a>` : ''}</p>
+  </div>
+</article>`).join('');
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+if (first) fetch(`/api/v?s=${sid}&f=${src}`, {method: 'POST', keepalive: true}).catch(() => {});
+}
+</script>
+<noscript><p class="ns"><a href="/d/shokudo">食堂で使う韓国語</a><a href="/d/drama">ドラマで聞く韓国語</a><a href="/d/cafe">カフェで使う韓国語</a><a href="/d/note">韓国語ノート</a></p></noscript>
+</body>
+</html>
