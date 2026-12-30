@@ -31,7 +31,9 @@ button{height:48px;padding:0 24px;border:0;border-radius:12px;background:var(--t
 <script>
 {
 const $ = i => document.getElementById(i);
-const SRC = {youtube: '유튜브', instagram: '인스타', x: 'X', direct: '주소로 바로', other: '그 밖'};
+// 링크에 붙인 표시(?f=)와, 표시 없이 온 방문의 이전 사이트 이름
+const SRC = {'yt-post': '유튜브 게시글', 'yt-comment': '유튜브 댓글', youtube: '유튜브 다른 곳', ig: '인스타 프로필', instagram: '인스타 다른 곳',
+  x: 'X 글', direct: '직접 접속', other: '다른 사이트'};
 const el = (t, x, p) => { const e = document.createElement(t); if (x != null) e.textContent = x; p?.append(e); return e; };
 const table = (title, head, rows) => {
   el('h2', title, $('out'));
