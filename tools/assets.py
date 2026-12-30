@@ -1,7 +1,7 @@
 """완성본 PDF에서 쪽 그림을 뽑고, 화면에 쓰는 글자만 담은 폰트를 만든다.
 사용: python3 tools/assets.py <완성본 폴더> <폰트 폴더(print/template)>
 필요: poppler(pdftoppm), pillow, fonttools, brotli"""
-import subprocess, sys, tempfile, pathlib
+import hashlib, re, subprocess, sys, tempfile, pathlib
 from PIL import Image
 src, fonts = map(pathlib.Path, sys.argv[1:3])
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -24,3 +24,6 @@ for out, f in {'title': 'MPLUSRounded1c-Black.ttf', 'bold': 'MPLUSRounded1c-Bold
                'ko': 'TmoneyRoundWindRegular.woff', 'ko-bold': 'TmoneyRoundWindExtraBold.woff'}.items():
     x = ''.join(sorted(c for c in set(text) if out[:2] != 'ko' or c < '\x7f' or '가' <= c <= '힣'))
     subprocess.run(['pyftsubset', fonts / f, f'--text={x}', '--flavor=woff2', f'--output-file={root}/public/fonts/{out}.woff2'], check=True)
+# 폰트는 브라우저가 1년 동안 저장한다. 내용이 바뀌면 주소도 바뀌도록 해시를 붙인다.
+css = root / 'public/style.css'
+css.write_text(re.sub(r'/fonts/([a-z-]+)\.woff2(\?v=\w+)?', lambda m: f'/fonts/{m[1]}.woff2?v=' + hashlib.sha256((root / f'public/fonts/{m[1]}.woff2').read_bytes()).hexdigest()[:8], css.read_text()))
