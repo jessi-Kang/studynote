@@ -6,7 +6,7 @@ from PIL import Image
 src, fonts = map(pathlib.Path, sys.argv[1:3])
 root = pathlib.Path(__file__).resolve().parent.parent
 img = root / 'public/img'
-S = {'shokudo': '食堂で使う韓国語', 'drama': 'ドラマで聞く韓国語', 'cafe': 'カフェで使う韓国語', 'note': '韓国語ノート'}
+S = {'shokudo': '食堂で使う韓国語', 'drama': 'ドラマで聞く韓国語', 'cafe': 'カフェで使う韓国語', 'note': '韓国語ノート', 'study': '韓国語の学習ノート'}
 with tempfile.TemporaryDirectory() as t:
     t = pathlib.Path(t)
     for k, n in S.items():

@@ -36,6 +36,7 @@ const L = [
   ['drama', 'ドラマで聞く韓国語', '드라마에서 듣는 한국어', 8, '「<b lang="ko">밥 먹었어?</b>」など、4つのセリフ。', 'https://www.youtube.com/watch?v=mz8C4tG20tk'],
   ['cafe', 'カフェで使う韓国語', '카페에서 쓰는 한국어', 7, '注文から、店員さんへの答え方まで。', 'https://www.youtube.com/shorts/ilo8auMvzic'],
   ['note', '韓国語ノート', '한국어 공부 노트', 9, '1日1文ずつ書ける、計画と文字の練習ノート。', ''],
+  ['study', '韓国語の学習ノート', '한국어 학습 노트', 5, '単語、表現、動画のメモから、まちがい直しまで。', ''],
 ];
 // 방문 번호는 탭을 닫으면 지워진다. 통계 화면을 연 브라우저는 세지 않는다.
 let sid = '', src = 'direct', first = true;
@@ -49,7 +50,7 @@ try {
   sessionStorage.f = src;
   if (localStorage.nc) { sid = 'me'; first = false; }
 } catch {}
-const img = (id, ja, i) => `<img src="/img/${id}-${i + 1}.webp" width="560" height="792" draggable="false" alt="${ja} ${i ? i + 'ページ目' : '表紙'}">`;
+const img = (id, ja, i) => `<img src="/img/${id}-${i + 1}.webp" width="560" height="792" draggable="false" alt="${ja} ${id === 'study' ? i + 1 + 'ページ目' : i ? i + 'ページ目' : '表紙'}">`;
 document.getElementById('list').innerHTML = L.map(([id, ja, ko, n, d, v]) => `
 <article id="${id}">
   <div class="pages">
@@ -115,6 +116,6 @@ if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoVi
 if (first) fetch(`/api/v?s=${sid}&f=${src}`, {method: 'POST', keepalive: true}).catch(() => {});
 }
 </script>
-<noscript><p class="ns"><a href="/d/shokudo">食堂で使う韓国語</a><a href="/d/drama">ドラマで聞く韓国語</a><a href="/d/cafe">カフェで使う韓国語</a><a href="/d/note">韓国語ノート</a></p></noscript>
+<noscript><p class="ns"><a href="/d/shokudo">食堂で使う韓国語</a><a href="/d/drama">ドラマで聞く韓国語</a><a href="/d/cafe">カフェで使う韓国語</a><a href="/d/note">韓国語ノート</a><a href="/d/study">韓国語の学習ノート</a></p></noscript>
 </body>
 </html>
