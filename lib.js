@@ -29,7 +29,7 @@ export function summarize(paths, today = day()) {
   const items = {}, days = {}, src = {};
   for (const p of paths) {
     const [, d, item, s, sid, id] = p.split('/');
-    if (!id) continue;
+    if (!id || s === 'test') continue; // ?f=test로 연 시험 클릭은 뺀다
     const r = items[item] ??= mk();
     r.all++;
     if (d === today) r.today++;

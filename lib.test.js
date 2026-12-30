@@ -5,7 +5,7 @@ import { eventPath, summarize, isBot, day } from './lib.js';
 test('같은 사람이 두 번 누르면 누른 횟수 2, 사람 1', () => {
   const t = Date.parse('2027-01-02T16:00:00Z'); // 한국 시간 1월 3일 01시
   const p = [eventPath('cafe', 'youtube', 'abcdefgh12', t), eventPath('cafe', 'youtube', 'abcdefgh12', t + 1),
-    eventPath('cafe', '../x', '한글', t - 8 * 864e5), eventPath('visit', 'youtube', 'abcdefgh12', t)];
+    eventPath('cafe', 'test', 'abcdefgh12', t), eventPath('cafe', '../x', '한글', t - 8 * 864e5), eventPath('visit', 'youtube', 'abcdefgh12', t)];
   const r = summarize(p, '2027-01-03');
   assert.deepEqual(r.items.cafe, { today: 2, week: 2, all: 3, people: 2 });
   assert.deepEqual(r.src.youtube, { visit: 1, click: 2 });
