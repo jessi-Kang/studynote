@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory() as t:
     h.crop((200, 60, 700, 560)).resize((96, 96), Image.LANCZOS).save(img / 'icon.png', optimize=True)
 text = ''.join((root / 'public' / f).read_text() for f in ('index.html', 'stats.html')) + (root / 'lib.js').read_text()
 text += ''.join(map(chr, range(32, 127)))
-for out, f in {'title': 'MPLUSRounded1c-Black.ttf', 'bold': 'MPLUSRounded1c-Bold.ttf', 'body': 'KosugiMaru-Regular.ttf',
+for out, f in {'title': 'MPLUSRounded1c-Black.ttf', 'extra': 'MPLUSRounded1c-ExtraBold.ttf', 'bold': 'MPLUSRounded1c-Bold.ttf', 'body': 'KosugiMaru-Regular.ttf',
                'ko': 'TmoneyRoundWindRegular.woff', 'ko-bold': 'TmoneyRoundWindExtraBold.woff'}.items():
     x = ''.join(sorted(c for c in set(text) if out[:2] != 'ko' or c < '\x7f' or '가' <= c <= '힣'))
     subprocess.run(['pyftsubset', fonts / f, f'--text={x}', '--flavor=woff2', f'--output-file={root}/public/fonts/{out}.woff2'], check=True)
