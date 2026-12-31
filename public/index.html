@@ -33,7 +33,7 @@
 {
 const L = [
   ['shokudo', '食堂で使う韓国語', '식당에서 쓰는 한국어', 8, '店員さんを呼ぶところから、お会計まで。', 'https://www.youtube.com/shorts/b0Qpl6c4tUQ', '食堂'],
-  ['drama', 'ドラマで聞く韓国語', '드라마에서 듣는 한국어', 8, '「<b lang="ko">밥 먹었어?</b>」など、4つのセリフ。', 'https://www.youtube.com/watch?v=mz8C4tG20tk', 'ドラマ'],
+  ['drama', 'ドラマで聞く韓国語', '드라마에서 듣는 한국어', 8, 'セリフは「<b lang="ko">밥 먹었어?</b>」など4つ。', 'https://www.youtube.com/watch?v=mz8C4tG20tk', 'ドラマ'],
   ['cafe', 'カフェで使う韓国語', '카페에서 쓰는 한국어', 7, '注文から、店員さんへの答え方まで。', 'https://www.youtube.com/shorts/ilo8auMvzic', 'カフェ'],
   ['note', '韓国語のスケジュール帳', '한국어 스케줄러', 9, '1か月と1週間の計画に、文字の練習つき。', '', 'スケジュール帳'],
   ['study', '韓国語の学習ノート', '한국어 학습 노트', 5, '単語、表現、動画のメモから、まちがい直しまで。', '', '学習ノート'],
@@ -89,6 +89,16 @@ document.getElementById('list').innerHTML = `
     <p class="btn"><a class="go" rel="nofollow" href="/d/${id}?s=${sid}&f=${src}">PDFを開く</a><button type="button" class="cl">閉じる</button>${v ? `<a class="v" href="${v}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21M9.8 7.3l7.4 4.7-7.4 4.7z"/></svg><span>動画を見る</span></a>` : ''}</p>
   </div>
 </article>`).join('')}</div></dialog>`;
+// 「나 ド처럼 왼쪽이 빈 글자로 시작하는 줄은 그 빈 자리만큼 당겨 획의 왼쪽 끝을 맞춘다.
+document.fonts.ready.then(async () => {
+  const c = document.createElement('canvas').getContext('2d');
+  for (const e of document.querySelectorAll('.txt h3,.txt .ko,.txt .d')) {
+    const { fontWeight: w, fontFamily: f } = getComputedStyle(e), t = e.textContent[0];
+    await document.fonts.load(`${w} 100px ${f}`, t);
+    c.font = `${w} 100px ${f}`;
+    e.style.textIndent = c.measureText(t).actualBoundingBoxLeft / 100 + 'em';
+  }
+});
 // 두 장씩 펼친다. 넘어가는 종이(leaf)의 앞면은 지금 쪽, 뒷면은 다음에 보일 쪽이다.
 const still = matchMedia('(prefers-reduced-motion:reduce)'), ready = {};
 for (const [id, ja, , n] of L) {
