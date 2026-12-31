@@ -2,8 +2,8 @@
 @font-face{font-family:T;src:url(/fonts/extra.woff2?v=123a9852);font-weight:800;font-display:swap}
 @font-face{font-family:T;src:url(/fonts/bold.woff2?v=c4529ab5);font-weight:700;font-display:swap}
 @font-face{font-family:B;src:url(/fonts/body.woff2?v=5cd0958a);font-display:swap}
-@font-face{font-family:K;src:url(/fonts/ko.woff2?v=6bdd8547);font-weight:400;font-display:swap}
-@font-face{font-family:K;src:url(/fonts/ko-bold.woff2?v=d17e3d52);font-weight:700;font-display:swap}
+@font-face{font-family:K;src:url(/fonts/ko.woff2?v=b260276b);font-weight:400;font-display:swap}
+@font-face{font-family:K;src:url(/fonts/ko-bold.woff2?v=8fb27fdf);font-weight:700;font-display:swap}
 :root{color-scheme:light;--teal:#0F7C8C;--pale:#D3E9EC;--mid:#BFE0E5;--deep:#8FBBC3;--ink:#111}
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0;margin:0}
@@ -83,8 +83,13 @@ footer::before{content:'';height:1px;background:#AFCFD4;margin-bottom:26px}
 .sns svg{width:20px;height:auto;fill:currentColor}.sns .yo{width:24px}
 .s{font-size:13px;color:#33494d}
 .ns{display:grid;gap:12px;padding:24px}
-@media(min-width:761px){h3{font-size:30px;margin-bottom:10px}.txt .ko{font-size:18px}.d{margin:32px 0 40px}}
-@media(max-width:1000px){h3{font-size:24px}article{grid-template-columns:minmax(0,1fr) 346px}.txt{padding:28px 20px}#rest .wr{grid-template-columns:minmax(0,1fr)}.cv,#notes .cv{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:761px){
+  .txt{padding:40px 28px;justify-content:flex-start}h3{font-size:28px;margin-bottom:8px}.txt .ko{font-size:18px}
+  .d{margin:24px 0 auto;padding:24px 0;border-top:1px solid #AFCFD4}
+  .txt .btn{flex-direction:column;align-items:stretch;gap:14px}.txt .btn a{height:52px;border-radius:26px;padding:0;justify-content:center}
+  .btn .v{background:var(--pale)}.btn .v:hover{background:var(--mid)}.v span{text-decoration:none}
+}
+@media(max-width:1000px){h3{font-size:22px}article{grid-template-columns:minmax(0,1fr) 346px}.txt{padding:28px 20px}#rest .wr{grid-template-columns:minmax(0,1fr)}.cv,#notes .cv{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:760px){
   .hero{grid-template-columns:1fr;gap:20px;padding:32px 20px 8px}
   .hero img{width:calc(100% + 40px);margin:0 -20px}
