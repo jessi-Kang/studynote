@@ -69,7 +69,7 @@ document.getElementById('list').innerHTML = `
   <h2>${ja}<span lang="ko">${ko}</span></h2><p>${d}</p>
   <div class="cv">${x.map(k => cover(L.find(l => l[0] === k))).join('')}</div>
 </div>`).join('')}</div></section>
-<dialog><div class="box"><button type="button" class="x" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6 18 18M18 6 6 18"/></svg></button>${L.map(([id, ja, ko, n, d, v]) => `
+<dialog><div class="box" tabindex="-1" autofocus><button type="button" class="x" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6 18 18M18 6 6 18"/></svg></button>${L.map(([id, ja, ko, n, d, v]) => `
 <article id="${id}" aria-label="${ja}" hidden>
   <div class="pages">
     <div class="book" data-n="${n}">
