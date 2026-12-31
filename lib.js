@@ -3,7 +3,7 @@ export const SHEETS = {
   shokudo: { drive: '1tLyzLr1aFmRUs6AiWSlvP1RiZXHMaFDC', ko: '식당 편' },
   drama: { drive: '14J2kUP_1bGqTfKl9HalemLKFnmDQ4PrG', ko: '드라마 편' },
   cafe: { drive: '1zN3CbVmN0K6HXWCNJIauIvPozNzvxUjI', ko: '카페 편' },
-  note: { drive: '1YBEBmQAfPQWHbuDXqYKuKWmTlqMUHFou', ko: '한국어 노트' },
+  note: { drive: '1YBEBmQAfPQWHbuDXqYKuKWmTlqMUHFou', ko: '스케줄러' },
   study: { drive: '19m455zBzJ7-xBYwYpT0G6eNDVMYc4lPT', ko: '학습 노트' },
 };
 export const driveUrl = id => `https://drive.google.com/file/d/${SHEETS[id].drive}/view`;

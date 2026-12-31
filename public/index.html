@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>韓国語の無料プリント｜ジェシの韓国語ノート</title>
-<meta name="description" content="食堂、ドラマ、カフェで使う韓国語を書いて練習できるA4プリントです。無料で、何度でも印刷できます。">
+<meta name="description" content="韓国語で書けるスケジュール帳と、食堂、ドラマ、カフェの韓国語を練習できるA4プリントです。無料で、何度でも印刷できます。">
 <meta property="og:title" content="韓国語の無料プリント">
-<meta property="og:description" content="食堂、ドラマ、カフェで使う韓国語を書いて練習できるA4プリントです。">
+<meta property="og:description" content="韓国語で書けるスケジュール帳と、食堂、ドラマ、カフェの韓国語を練習できるA4プリントです。">
 <meta property="og:image" content="https://jessi-studynote.vercel.app/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/icon.png">
@@ -17,7 +17,7 @@
   <div class="hero">
     <div class="ttl">
       <h1><span>韓国語の</span><span>無料プリント</span></h1>
-      <p><span class="w">韓国語の勉強に使える、</span><span class="w">プリントとノートです。</span><br>A4サイズで、何度でも印刷できます。</p>
+      <p><span class="w">韓国語の勉強に使える、</span><span class="w">スケジュール帳とプリントです。</span><br>A4サイズで、何度でも印刷できます。</p>
     </div>
     <img src="/img/hero.webp" width="1470" height="790" alt="机で韓国語を勉強する2人">
   </div>
@@ -35,13 +35,13 @@ const L = [
   ['shokudo', '食堂で使う韓国語', '식당에서 쓰는 한국어', 8, '店員さんを呼ぶところから、お会計まで。', 'https://www.youtube.com/shorts/b0Qpl6c4tUQ', '食堂'],
   ['drama', 'ドラマで聞く韓国語', '드라마에서 듣는 한국어', 8, '「<b lang="ko">밥 먹었어?</b>」など、4つのセリフ。', 'https://www.youtube.com/watch?v=mz8C4tG20tk', 'ドラマ'],
   ['cafe', 'カフェで使う韓国語', '카페에서 쓰는 한국어', 7, '注文から、店員さんへの答え方まで。', 'https://www.youtube.com/shorts/ilo8auMvzic', 'カフェ'],
-  ['note', '韓国語ノート', '한국어 공부 노트', 9, '1日1文ずつ書ける、計画と文字の練習ノート。', '', '韓国語ノート'],
+  ['note', '韓国語のスケジュール帳', '한국어 스케줄러', 9, '1か月と1週間の計画に、文字の練習つき。', '', 'スケジュール帳'],
   ['study', '韓国語の学習ノート', '한국어 학습 노트', 5, '単語、表現、動画のメモから、まちがい直しまで。', '', '学習ノート'],
 ];
-// 묶음마다 [id, 제목, 한국어 제목, 설명, 편]. 표지는 여기 적은 순서대로 놓인다.
+// 묶음마다 [id, 제목, 한국어 제목, 설명, 편]. 표지는 여기 적은 순서대로 놓인다. 스케줄러(note)는 맨 위에 따로 둔다.
 const G = [
   ['print', '学習プリント', '학습지', '動画の韓国語を、書いて練習するプリントです。', ['shokudo', 'drama', 'cafe']],
-  ['notes', 'ノート', '노트', '計画や単語を書きこむノートです。', ['note', 'study']],
+  ['notes', 'ノート', '노트', '単語や表現を書きこめます。', ['study']],
 ];
 // 방문 번호는 탭을 닫으면 지워진다. 통계 화면을 연 브라우저는 세지 않는다.
 let sid = '', src = 'direct', first = true;
@@ -59,11 +59,17 @@ const img = (id, ja, i) => `<img src="/img/${id}-${i + 1}.webp" width="560" heig
 const wrap = t => t.replace(/[^、]+(、|$)/g, '<span class="w">$&</span>');
 const cover = ([id, ja, , n, , , name]) => `<a href="#${id}" aria-haspopup="dialog"><img src="/img/${id}-1.webp" width="560" height="792" alt="${ja}"><span><b>${name}</b><i>${n}枚</i></span></a>`;
 document.getElementById('list').innerHTML = `
-<nav class="bar" aria-label="種類"><div class="tabs">${G.map(([id, ja, , , x]) => `<a href="#${id}">${ja}<span>${x.length}</span></a>`).join('')}</div></nav>
-${G.map(([id, ja, ko, d, x]) => `<section id="${id}"><div class="wr">
+<nav class="bar" aria-label="種類"><div class="tabs"><a href="#plan">スケジュール帳</a>${G.map(([id, ja]) => `<a href="#${id}">${ja}</a>`).join('')}</div></nav>
+<section id="plan"><div class="wr">
+  <div><h2>スケジュール帳<span lang="ko">스케줄러</span></h2>
+  <p>${wrap('月の予定と1週間の計画を、韓国語で書けます。')}<br>1週間のページは5種類あります。</p>
+  <p class="btn"><a class="go" rel="nofollow" href="/d/note?s=${sid}&f=${src}">PDFを開く</a><a href="#note" aria-haspopup="dialog">中を見る</a></p></div>
+  <a class="fan" href="#note" aria-haspopup="dialog" aria-label="スケジュール帳の中を見る">${[2, 3, 6].map(i => `<img src="/img/note-${i}.webp" width="560" height="792" alt="">`).join('')}</a>
+</div></section>
+<section id="rest"><div class="wr">${G.map(([id, ja, ko, d, x]) => `<div id="${id}">
   <h2>${ja}<span lang="ko">${ko}</span></h2><p>${wrap(d)}</p>
   <div class="cv">${x.map(k => cover(L.find(l => l[0] === k))).join('')}</div>
-</div></section>`).join('')}
+</div>`).join('')}</div></section>
 <dialog><div class="box"><button type="button" class="x" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6 18 18M18 6 6 18"/></svg></button>${L.map(([id, ja, ko, n, d, v]) => `
 <article id="${id}" aria-label="${ja}" hidden>
   <div class="pages">
@@ -137,7 +143,7 @@ const sync = () => {
   dl.scrollTop = 0;
 };
 const shut = () => { if (pushed) history.back(); else { history.replaceState(null, '', location.pathname + location.search); sync(); } };
-for (const a of document.querySelectorAll('.cv a')) a.onclick = e => {
+for (const a of document.querySelectorAll('main a[aria-haspopup]')) a.onclick = e => {
   if (e.metaKey || e.ctrlKey || e.shiftKey) return;
   e.preventDefault(); history.pushState(null, '', a.hash); pushed = true; sync();
 };
@@ -146,14 +152,14 @@ dl.oncancel = e => { e.preventDefault(); shut(); };
 dl.onclick = e => { if (e.target === dl || e.target.className === 'box') shut(); };
 addEventListener('popstate', sync);
 const spy = () => {
-  const n = document.getElementById('notes').getBoundingClientRect().top < innerHeight * .4 ? 1 : 0;
-  tabs.forEach((a, i) => { if (i === n) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  const n = tabs.findLastIndex(a => document.querySelector(a.hash).getBoundingClientRect().top < innerHeight * .4);
+  tabs.forEach((a, i) => { if (i === Math.max(n, 0)) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
 };
 addEventListener('scroll', spy, {passive: true}); spy();
 if (ready[location.hash.slice(1)]) sync(); else if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 if (first) fetch(`/api/v?s=${sid}&f=${src}`, {method: 'POST', keepalive: true}).catch(() => {});
 }
 </script>
-<noscript><p class="ns"><a href="/d/shokudo">食堂で使う韓国語</a><a href="/d/drama">ドラマで聞く韓国語</a><a href="/d/cafe">カフェで使う韓国語</a><a href="/d/note">韓国語ノート</a><a href="/d/study">韓国語の学習ノート</a></p></noscript>
+<noscript><p class="ns"><a href="/d/note">韓国語のスケジュール帳</a><a href="/d/shokudo">食堂で使う韓国語</a><a href="/d/drama">ドラマで聞く韓国語</a><a href="/d/cafe">カフェで使う韓国語</a><a href="/d/study">韓国語の学習ノート</a></p></noscript>
 </body>
 </html>
