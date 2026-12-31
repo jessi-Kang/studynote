@@ -3,7 +3,7 @@
 학습지 PDF를 나눠 주고, 편마다 버튼을 몇 번 눌렀는지 세는 페이지.
 
 - 페이지: https://jessi-studynote.vercel.app (`public/index.html`)
-- 편별 바로 가기: `/#cafe`처럼 편 이름을 붙이면 그 카드로 이동한다.
+- 편별 바로 가기: `/#cafe`처럼 편 이름을 붙이면 그 편의 미리보기 창이 열린다. `/#print`는 학습지, `/#notes`는 노트 묶음으로 이동한다.
 - 들어온 곳 구분: `/?f=yt-post`처럼 `f`에 영어 소문자, 숫자, `-`로 이름을 붙인다. 없으면 이전 페이지 주소로 유튜브, 인스타, X를 구분한다.
 - 숫자 보기: `/stats` (`STATS_KEY` 필요)
 
@@ -17,6 +17,6 @@
 
 ## 새 편을 더할 때
 
-1. `lib.js`의 `SHEETS`와 `public/index.html`의 `L`, `tools/assets.py`의 `S`에 한 줄씩 더한다.
+1. `lib.js`의 `SHEETS`와 `public/index.html`의 `L`, `tools/assets.py`의 `S`에 한 줄씩 더하고, `public/index.html`의 `G`에서 알맞은 묶음에 편 이름을 넣는다. 새 편을 맨 앞에 둔다.
 2. `python3 tools/assets.py <완성본 폴더> <폰트 폴더>`로 그림과 폰트를 다시 만든다.
 3. `npm test`를 돌린다.

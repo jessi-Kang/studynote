@@ -17,7 +17,7 @@
   <div class="hero">
     <div class="ttl">
       <h1><span>韓国語の</span><span>無料プリント</span></h1>
-      <p>動画の韓国語を書いて練習できます。<br>A4サイズで、何度でも印刷できます。</p>
+      <p><span class="w">韓国語の勉強に使える、</span><span class="w">プリントとノートです。</span><br>A4サイズで、何度でも印刷できます。</p>
     </div>
     <img src="/img/hero.webp" width="1470" height="790" alt="机で韓国語を勉強する2人">
   </div>
@@ -32,11 +32,16 @@
 <script>
 {
 const L = [
-  ['shokudo', '食堂で使う韓国語', '식당에서 쓰는 한국어', 8, '店員さんを呼ぶところから、お会計まで。', 'https://www.youtube.com/shorts/b0Qpl6c4tUQ'],
-  ['drama', 'ドラマで聞く韓国語', '드라마에서 듣는 한국어', 8, '「<b lang="ko">밥 먹었어?</b>」など、4つのセリフ。', 'https://www.youtube.com/watch?v=mz8C4tG20tk'],
-  ['cafe', 'カフェで使う韓国語', '카페에서 쓰는 한국어', 7, '注文から、店員さんへの答え方まで。', 'https://www.youtube.com/shorts/ilo8auMvzic'],
-  ['note', '韓国語ノート', '한국어 공부 노트', 9, '1日1文ずつ書ける、計画と文字の練習ノート。', ''],
-  ['study', '韓国語の学習ノート', '한국어 학습 노트', 5, '単語、表現、動画のメモから、まちがい直しまで。', ''],
+  ['shokudo', '食堂で使う韓国語', '식당에서 쓰는 한국어', 8, '店員さんを呼ぶところから、お会計まで。', 'https://www.youtube.com/shorts/b0Qpl6c4tUQ', '食堂'],
+  ['drama', 'ドラマで聞く韓国語', '드라마에서 듣는 한국어', 8, '「<b lang="ko">밥 먹었어?</b>」など、4つのセリフ。', 'https://www.youtube.com/watch?v=mz8C4tG20tk', 'ドラマ'],
+  ['cafe', 'カフェで使う韓国語', '카페에서 쓰는 한국어', 7, '注文から、店員さんへの答え方まで。', 'https://www.youtube.com/shorts/ilo8auMvzic', 'カフェ'],
+  ['note', '韓国語ノート', '한국어 공부 노트', 9, '1日1文ずつ書ける、計画と文字の練習ノート。', '', '韓国語ノート'],
+  ['study', '韓国語の学習ノート', '한국어 학습 노트', 5, '単語、表現、動画のメモから、まちがい直しまで。', '', '学習ノート'],
+];
+// 묶음마다 [id, 제목, 한국어 제목, 설명, 편]. 표지는 여기 적은 순서대로 놓인다.
+const G = [
+  ['print', '学習プリント', '학습지', '動画の韓国語を、書いて練習するプリントです。', ['shokudo', 'drama', 'cafe']],
+  ['notes', 'ノート', '노트', '計画や単語を書きこむノートです。', ['note', 'study']],
 ];
 // 방문 번호는 탭을 닫으면 지워진다. 통계 화면을 연 브라우저는 세지 않는다.
 let sid = '', src = 'direct', first = true;
@@ -50,9 +55,17 @@ try {
   sessionStorage.f = src;
   if (localStorage.nc) { sid = 'me'; first = false; }
 } catch {}
-const img = (id, ja, i) => `<img src="/img/${id}-${i + 1}.webp" width="560" height="792" draggable="false" alt="${ja} ${id === 'study' ? i + 1 + 'ページ目' : i ? i + 'ページ目' : '表紙'}">`;
-document.getElementById('list').innerHTML = L.map(([id, ja, ko, n, d, v]) => `
-<article id="${id}">
+const img = (id, ja, i) => `<img src="/img/${id}-${i + 1}.webp" width="560" height="792" loading="lazy" draggable="false" alt="${ja} ${id === 'study' ? i + 1 + 'ページ目' : i ? i + 'ページ目' : '表紙'}">`;
+const wrap = t => t.replace(/[^、]+(、|$)/g, '<span class="w">$&</span>');
+const cover = ([id, ja, , n, , , name]) => `<a href="#${id}" aria-haspopup="dialog"><img src="/img/${id}-1.webp" width="560" height="792" alt="${ja}"><b>${name}</b><i>全${n}枚</i></a>`;
+document.getElementById('list').innerHTML = `
+<nav class="bar" aria-label="種類"><div class="tabs">${G.map(([id, ja, , , x]) => `<a href="#${id}">${ja}<span>${x.length}</span></a>`).join('')}</div></nav>
+${G.map(([id, ja, ko, d, x]) => `<section id="${id}"><div class="wr">
+  <h2>${ja}<span lang="ko">${ko}</span></h2><p>${wrap(d)}</p>
+  <div class="cv">${x.map(k => cover(L.find(l => l[0] === k))).join('')}</div>
+</div></section>`).join('')}
+<dialog><div class="box"><button type="button" class="x" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6 18 18M18 6 6 18"/></svg></button>${L.map(([id, ja, ko, n, d, v]) => `
+<article id="${id}" aria-label="${ja}" hidden>
   <div class="pages">
     <div class="book" data-n="${n}">
       <div class="pg l">${img(id, ja, 0)}</div><div class="pg r">${img(id, ja, 1)}</div>
@@ -65,14 +78,14 @@ document.getElementById('list').innerHTML = L.map(([id, ja, ko, n, d, v]) => `
     </div>
   </div>
   <div class="txt">
-    <h2>${ja}</h2>
+    <h3>${ja}</h3>
     <p class="ko" lang="ko">${ko}<span lang="ja">全${n}枚</span></p>
-    <p class="d">${d.replace(/[^、]+(、|$)/g, '<span class="w">$&</span>')}</p>
+    <p class="d">${wrap(d)}</p>
     <p class="btn"><a class="go" rel="nofollow" href="/d/${id}?s=${sid}&f=${src}">PDFを開く</a>${v ? `<a href="${v}">動画を見る</a>` : ''}</p>
   </div>
-</article>`).join('');
+</article>`).join('')}</div></dialog>`;
 // 두 장씩 펼친다. 넘어가는 종이(leaf)의 앞면은 지금 쪽, 뒷면은 다음에 보일 쪽이다.
-const still = matchMedia('(prefers-reduced-motion:reduce)');
+const still = matchMedia('(prefers-reduced-motion:reduce)'), ready = {};
 for (const [id, ja, , n] of L) {
   const box = document.getElementById(id).querySelector('.pages'), q = s => box.querySelector(s);
   const [l, r, leaf, f, b] = ['.l', '.r', '.leaf', '.f', '.b'].map(q), [prev, next] = box.querySelectorAll('button');
@@ -110,9 +123,34 @@ for (const [id, ja, , n] of L) {
     turn(Math.abs(dx) > 24 ? (dx < 0 ? 1 : -1) : e.clientX > m.left + m.width / 2 ? 1 : -1);
   };
   book.onpointercancel = () => { x0 = null; };
-  addEventListener('load', () => load(2));
+  ready[id] = () => load(2);
 }
-if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+// 주소의 #편 이름이 열린 창을 정한다. 휴대폰의 뒤로 가기로도 창이 닫힌다.
+const dl = document.querySelector('dialog'), tabs = [...document.querySelectorAll('.tabs a')];
+let pushed = false;
+const sync = () => {
+  const k = location.hash.slice(1);
+  if (!ready[k]) { pushed = false; if (dl.open) dl.close(); return; }
+  for (const a of dl.querySelectorAll('article')) a.hidden = a.id !== k;
+  ready[k]();
+  if (!dl.open) dl.showModal();
+  dl.scrollTop = 0;
+};
+const shut = () => { if (pushed) history.back(); else { history.replaceState(null, '', location.pathname + location.search); sync(); } };
+for (const a of document.querySelectorAll('.cv a')) a.onclick = e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault(); history.pushState(null, '', a.hash); pushed = true; sync();
+};
+dl.querySelector('.x').onclick = shut;
+dl.oncancel = e => { e.preventDefault(); shut(); };
+dl.onclick = e => { if (e.target === dl || e.target.className === 'box') shut(); };
+addEventListener('popstate', sync);
+const spy = () => {
+  const n = document.getElementById('notes').getBoundingClientRect().top < innerHeight * .4 ? 1 : 0;
+  tabs.forEach((a, i) => { if (i === n) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+};
+addEventListener('scroll', spy, {passive: true}); spy();
+if (ready[location.hash.slice(1)]) sync(); else if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 if (first) fetch(`/api/v?s=${sid}&f=${src}`, {method: 'POST', keepalive: true}).catch(() => {});
 }
 </script>
