@@ -57,7 +57,7 @@ try {
 } catch {}
 const img = (id, ja, i) => `<img src="/img/${id}-${i + 1}.webp" width="560" height="792" loading="lazy" draggable="false" alt="${ja} ${id === 'study' ? i + 1 + 'ページ目' : i ? i + 'ページ目' : '表紙'}">`;
 const wrap = t => t.replace(/[^、]+(、|$)/g, '<span class="w">$&</span>');
-const cover = ([id, ja, , n, , , name]) => `<a href="#${id}" aria-haspopup="dialog"><img src="/img/${id}-1.webp" width="560" height="792" alt="${ja}"><b>${name}</b><i>全${n}枚</i></a>`;
+const cover = ([id, ja, , n, , , name]) => `<a href="#${id}" aria-haspopup="dialog"><img src="/img/${id}-1.webp" width="560" height="792" alt="${ja}"><span><b>${name}</b><i>${n}枚</i></span></a>`;
 document.getElementById('list').innerHTML = `
 <nav class="bar" aria-label="種類"><div class="tabs">${G.map(([id, ja, , , x]) => `<a href="#${id}">${ja}<span>${x.length}</span></a>`).join('')}</div></nav>
 ${G.map(([id, ja, ko, d, x]) => `<section id="${id}"><div class="wr">
