@@ -62,6 +62,7 @@ article{grid-area:1/1;scroll-margin-top:24px;background:#fff;border-radius:20px;
 .fw{left:50%;transform-origin:left}.bw{left:0;transform-origin:right}
 .nav{display:flex;justify-content:center;align-items:center;gap:8px;height:40px;font-variant-numeric:tabular-nums}
 .nav span{min-width:72px;text-align:center;font:700 15px/1 T,sans-serif}
+.nav b{font-weight:800}.nav i{font:400 14.4px/1 K,sans-serif;color:#24393d;margin-left:6px;position:relative;top:-.4px}
 .nav button{width:44px;height:40px;padding:0;border:0;border-radius:20px;background:none;color:#0b6371;display:grid;place-items:center;cursor:pointer}
 .nav button:disabled{opacity:.4;cursor:default}
 .nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}

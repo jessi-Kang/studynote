@@ -78,7 +78,7 @@ document.getElementById('list').innerHTML = `
     </div>
     <div class="nav" role="group" aria-label="${ja}のページ">
       <button type="button" aria-label="前のページ" disabled><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
-      <span aria-live="polite">1-2 / ${n}</span>
+      <span aria-live="polite"><b>1-2</b><i>/ ${n}</i></span>
       <button type="button" aria-label="次のページ"><svg viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
     </div>
   </div>
@@ -115,7 +115,7 @@ for (const [id, ja, , n] of L) {
     } else { l.innerHTML = page(to); r.innerHTML = page(to + 1); }
     at = to;
     prev.disabled = !at; next.disabled = at + 2 >= n;
-    q('span').textContent = (at + 1 < n ? `${at + 1}-${at + 2}` : at + 1) + ` / ${n}`;
+    q('.nav b').textContent = at + 1 < n ? `${at + 1}-${at + 2}` : at + 1;
     load(at + d * 2);
   };
   prev.onclick = () => turn(-1); next.onclick = () => turn(1);
