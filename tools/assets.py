@@ -22,7 +22,7 @@ text = ''.join((root / 'public' / f).read_text() for f in ('index.html', 'stats.
 text += ''.join(map(chr, range(32, 127)))
 for out, f in {'title': 'MPLUSRounded1c-Black.ttf', 'extra': 'MPLUSRounded1c-ExtraBold.ttf', 'bold': 'MPLUSRounded1c-Bold.ttf', 'body': 'KosugiMaru-Regular.ttf',
                'ko': 'TmoneyRoundWindRegular.woff', 'ko-bold': 'TmoneyRoundWindExtraBold.woff'}.items():
-    x = ''.join(sorted(c for c in set(text) if out[:2] != 'ko' or c < '\x7f' or '가' <= c <= '힣'))
+    x = ''.join(sorted(c for c in set(text) if out[:2] != 'ko' or c < '\x7f' or c == '©' or '가' <= c <= '힣'))
     subprocess.run(['pyftsubset', fonts / f, f'--text={x}', '--flavor=woff2', f'--output-file={root}/public/fonts/{out}.woff2'], check=True)
 # 폰트는 브라우저가 1년 동안 저장한다. 내용이 바뀌면 주소도 바뀌도록 해시를 붙인다.
 css = root / 'public/style.css'
