@@ -2,8 +2,8 @@
 @font-face{font-family:T;src:url(/fonts/extra.woff2?v=123a9852);font-weight:800;font-display:swap}
 @font-face{font-family:T;src:url(/fonts/bold.woff2?v=c4529ab5);font-weight:700;font-display:swap}
 @font-face{font-family:B;src:url(/fonts/body.woff2?v=5cd0958a);font-display:swap}
-@font-face{font-family:K;src:url(/fonts/ko.woff2?v=997782cd);font-weight:400;font-display:swap}
-@font-face{font-family:K;src:url(/fonts/ko-bold.woff2?v=fdc3baca);font-weight:700;font-display:swap}
+@font-face{font-family:K;src:url(/fonts/ko.woff2?v=8c4042a4);font-weight:400;font-display:swap}
+@font-face{font-family:K;src:url(/fonts/ko-bold.woff2?v=a49beb17);font-weight:700;font-display:swap}
 :root{color-scheme:light;--teal:#0F7C8C;--pale:#D3E9EC;--mid:#BFE0E5;--deep:#8FBBC3;--ink:#111}
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0;margin:0}
