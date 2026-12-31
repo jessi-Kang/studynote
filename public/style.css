@@ -24,14 +24,14 @@ h1 span{display:inline-block}
 .tabs span{font-weight:700;font-size:15px}
 .tabs [aria-current]{background:var(--teal);color:#fff}
 section{padding:44px 0;scroll-margin-top:70px}
-#notes{background:#fff}
+#notes{background:var(--mid)}#notes h2 span,#notes b{color:#0b6371}
 .wr{max-width:1120px;margin:auto;padding:0 24px}
 h2{font:900 36px/1.3 T,sans-serif}
 h2 span{font:700 18px/1 K,sans-serif;margin-left:14px;color:var(--teal)}
 .wr p{margin:6px 0 24px}
 .cv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px}
-.cv a{color:var(--ink);text-decoration:none;border-radius:10px}
-.cv img{display:block;width:100%;height:auto;border-radius:10px;outline:1px solid var(--deep);outline-offset:-1px}
+.cv a{color:var(--ink);text-decoration:none;border-radius:3px}
+.cv img{display:block;width:100%;height:auto;border-radius:3px}
 .cv b{display:block;font:900 20px/1.3 T,sans-serif;color:var(--teal);margin-top:12px}
 .cv i{display:block;font:400 15px/1.4 B,sans-serif;color:#4b5b5e}
 dialog{width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:none;color:inherit;overflow:auto;overscroll-behavior:contain}
