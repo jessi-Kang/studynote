@@ -18,7 +18,7 @@ with tempfile.TemporaryDirectory() as t:
     h.save(img / 'hero.webp', quality=86, method=6)
     og = Image.new('RGB', (1200, 630), 'white'); w = h.resize((1172, 630), Image.LANCZOS); og.paste(w, (14, 0)); og.save(img / 'og.png', optimize=True)
     h.crop((200, 60, 700, 560)).resize((96, 96), Image.LANCZOS).save(img / 'icon.png', optimize=True)
-text = ''.join((root / 'public' / f).read_text() for f in ('index.html', 'stats.html')) + (root / 'lib.js').read_text()
+text = ''.join((root / 'public' / f).read_text() for f in ('index.html', 'stats.html', 'stats.js')) + (root / 'lib.js').read_text()
 text += ''.join(map(chr, range(32, 127)))
 for out, f in {'title': 'MPLUSRounded1c-Black.ttf', 'extra': 'MPLUSRounded1c-ExtraBold.ttf', 'bold': 'MPLUSRounded1c-Bold.ttf', 'body': 'KosugiMaru-Regular.ttf',
                'ko': 'TmoneyRoundWindRegular.woff', 'ko-bold': 'TmoneyRoundWindExtraBold.woff'}.items():
