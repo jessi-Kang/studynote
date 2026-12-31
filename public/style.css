@@ -2,8 +2,8 @@
 @font-face{font-family:T;src:url(/fonts/extra.woff2?v=123a9852);font-weight:800;font-display:swap}
 @font-face{font-family:T;src:url(/fonts/bold.woff2?v=c4529ab5);font-weight:700;font-display:swap}
 @font-face{font-family:B;src:url(/fonts/body.woff2?v=5cd0958a);font-display:swap}
-@font-face{font-family:K;src:url(/fonts/ko.woff2?v=b260276b);font-weight:400;font-display:swap}
-@font-face{font-family:K;src:url(/fonts/ko-bold.woff2?v=8fb27fdf);font-weight:700;font-display:swap}
+@font-face{font-family:K;src:url(/fonts/ko.woff2?v=bf4c48dc);font-weight:400;font-display:swap}
+@font-face{font-family:K;src:url(/fonts/ko-bold.woff2?v=8f06a58a);font-weight:700;font-display:swap}
 :root{color-scheme:light;--teal:#0F7C8C;--pale:#D3E9EC;--mid:#BFE0E5;--deep:#8FBBC3;--ink:#111}
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0;margin:0}
@@ -81,7 +81,7 @@ footer{max-width:1120px;margin:auto;padding:0 24px 48px;display:grid;gap:10px}
 footer::before{content:'';height:1px;background:#AFCFD4;margin-bottom:26px}
 .sns{display:flex;gap:24px}.sns a{font:700 16px/1 T,sans-serif;padding:12px 0;display:inline-flex;align-items:center;gap:8px}
 .sns svg{width:20px;height:auto;fill:currentColor}.sns .yo{width:24px}
-.s{font-size:13px;color:#33494d}
+.s{font-size:13px;color:#33494d}.c{font:15px/1 K,sans-serif;position:relative;top:.5px}
 .ns{display:grid;gap:12px;padding:24px}
 @media(min-width:761px){
   .txt{padding:40px 28px;justify-content:flex-start}h3{font-size:28px;margin-bottom:8px}.txt .ko{font-size:18px}
