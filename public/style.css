@@ -92,8 +92,8 @@ footer::before{content:'';height:1px;background:#AFCFD4;margin-bottom:26px}
   .ttl br,.x{display:none}
   .box{padding:16px}article{scroll-margin-top:16px;grid-template-columns:minmax(0,1fr)}h3{font-size:min(26px,6.9vw)}
   .pages{padding:12px 12px 0}
-  .txt{padding:16px 20px 20px}.d{margin:8px 0 16px}.d:has(+.btn .v){margin-bottom:2px}
-  .txt .btn{display:grid;grid-template-columns:2fr 1fr;gap:4px 12px}.txt .go{padding:0;justify-content:center}.cl{display:block}.btn .v{grid-area:1/1/2/3;height:40px;justify-self:start}
+  .txt{padding:16px 20px 20px}.d{margin:12px 0 16px;padding:12px 14px;background:#EAF5F6;border-radius:12px}.d:has(+.btn .v){margin-bottom:0;border-radius:12px 12px 0 0}
+  .txt .btn{display:grid;grid-template-columns:2fr 1fr;gap:0 12px}.txt .go{padding:0;justify-content:center}.cl{display:block}.btn .v{grid-area:1/1/2/3;height:48px;margin-bottom:16px;padding:0 14px;background:#EAF5F6;border-radius:0 0 12px 12px;box-shadow:inset 0 1px #AFCFD4}
   footer{padding:0 16px 40px}footer::before{margin-bottom:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
