@@ -150,7 +150,8 @@ for (const b of dl.querySelectorAll('.x, .cl')) b.onclick = shut;
 dl.oncancel = e => { e.preventDefault(); shut(); };
 dl.onclick = e => { if (e.target === dl || e.target.className === 'box') shut(); };
 addEventListener('popstate', sync);
-document.getElementById('year').textContent = Math.max(2026, new Date().getFullYear());
+const y = new Date().getFullYear();
+if (y > 2026) document.getElementById('year').textContent = `2026-${y}`;
 const spy = () => {
   const n = tabs.findLastIndex(a => document.querySelector(a.hash).getBoundingClientRect().top < innerHeight * .4);
   tabs.forEach((a, i) => { if (i === Math.max(n, 0)) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
