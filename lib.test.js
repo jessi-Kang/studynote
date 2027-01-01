@@ -30,5 +30,7 @@ test('저장한 달과 이번 달을 합쳐도 한 번에 센 값과 같다', ()
   assert.equal(JSON.stringify(r), JSON.stringify(merge([tally([...a, ...b])], '2027-02-02')));
   assert.deepEqual(r.items.cafe, { today: 1, week: 4, all: 4, people: 4 });
   assert.equal(r.src.constructor.click, 1);
+  assert.equal(r.from['2027-02-02'].ig.click, 1);
+  assert.equal(r.from['2027-01-30'].x.click, 1);
 });
 test('달 목록은 처음 달부터 이번 달까지', () => assert.deepEqual(months('2027-02-28'), ['2026-12', '2027-01', '2027-02']));
